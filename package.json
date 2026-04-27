@@ -1,0 +1,45 @@
+{
+  "name": "daily-news-widget",
+  "version": "0.1.0",
+  "description": "A Windows widget that crawls AI, developer tools, and security news daily and summarizes them with Claude",
+  "main": "main.js",
+  "author": "its.simply.jozef",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.65.0",
+    "dotenv": "^16.4.7",
+    "node-cron": "^3.0.3",
+    "rss-parser": "^3.13.0"
+  },
+  "build": {
+    "appId": "com.jozef.dailynews",
+    "productName": "Daily News Widget",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    }
+  }
+}

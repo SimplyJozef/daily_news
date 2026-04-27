@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;"
+    />
+    <title>Daily Brief</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <div class="title">
+        <span class="dot"></span>
+        <span class="title-text">Daily Brief</span>
+        <span class="date" id="today-date"></span>
+      </div>
+      <div class="controls">
+        <button id="btn-pin" title="Keep on top" aria-label="Pin">⇧</button>
+        <button id="btn-refresh" title="Refresh" aria-label="Refresh">↻</button>
+        <button id="btn-min" title="Minimize" aria-label="Minimize">—</button>
+        <button id="btn-close" title="Hide to tray" aria-label="Close">×</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="all">All</button>
+      <button class="tab" data-tab="ai">AI</button>
+      <button class="tab" data-tab="devtools">Dev</button>
+      <button class="tab" data-tab="claude">Claude</button>
+      <button class="tab" data-tab="agents">Agents</button>
+      <button class="tab" data-tab="security">Security</button>
+      <button class="tab" data-tab="web">Web</button>
+      <button class="tab" data-tab="weekly">Week</button>
+    </nav>
+
+    <main id="content">
+      <div class="empty" id="initial-state">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="status"></span>
+      <span id="item-count"></span>
+    </footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
