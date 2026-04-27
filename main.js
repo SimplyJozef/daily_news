@@ -45,6 +45,7 @@ function createWindow() {
     y: bounds.y,
     minWidth: 340,
     minHeight: 420,
+    icon: path.join(__dirname, 'assets', 'tray.ico'),
     frame: false,
     resizable: true,
     backgroundColor: '#0e1014',
@@ -88,7 +89,7 @@ function showWindow() {
 }
 
 function createTray() {
-  const iconPath = path.join(__dirname, 'assets', 'tray.png');
+  const iconPath = path.join(__dirname, 'assets', 'tray.ico');
   let image = nativeImage.createFromPath(iconPath);
   if (image.isEmpty()) {
     // Fallback: a 1x1 transparent pixel so Tray has something
