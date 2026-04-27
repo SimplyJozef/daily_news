@@ -14,7 +14,7 @@ function client() {
   return _client;
 }
 
-const MODEL = 'claude-opus-4-7';
+const MODEL = 'claude-sonnet-4-6';
 
 const CURATE_SYSTEM = `You are a personalized news curator for a computer science student who is deeply interested in:
 - Artificial intelligence (new models, research, product releases)
@@ -84,8 +84,7 @@ async function curate(items) {
 
   const response = await client().messages.create({
     model: MODEL,
-    max_tokens: 8000,
-    thinking: { type: 'adaptive' },
+    max_tokens: 4000,
     system: [
       { type: 'text', text: CURATE_SYSTEM, cache_control: { type: 'ephemeral' } },
     ],
@@ -129,8 +128,7 @@ async function weeklySummary(items) {
 
   const response = await client().messages.create({
     model: MODEL,
-    max_tokens: 6000,
-    thinking: { type: 'adaptive' },
+    max_tokens: 2000,
     messages: [
       {
         role: 'user',
